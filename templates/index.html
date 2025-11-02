@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3">Courses</h1>
+  <a class="btn btn-outline-primary" href="{{ url_for('add_course') }}">New Course</a>
+</div>
+
+<div class="row">
+  {% for c in courses %}
+  <div class="col-md-6 col-lg-4 mb-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title">{{ c.title }}</h5>
+        <h6 class="card-subtitle mb-2 text-muted">{{ c.subtitle }}</h6>
+        <p class="card-text small-muted">{{ c.description[:180] }}{% if c.description and c.description|length > 180 %}...{% endif %}</p>
+        <p class="mb-1"><strong>Audience:</strong> {{ c.audience or '—' }}</p>
+        <p class="mb-1"><strong>Prereqs:</strong> {{ c.prerequisites or '—' }}</p>
+      </div>
+      <div class="card-footer d-flex justify-content-between">
+        <a href="{{ url_for('course_detail', course_id=c.id) }}" class="btn btn-primary btn-sm">Open</a>
+        <form method="post" action="{{ url_for('delete_course', course_id=c.id) }}" onsubmit="return confirm('Delete this course?');">
+          <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="col-12">
+    <div class="alert alert-info">No courses yet. Create one to get started.</div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

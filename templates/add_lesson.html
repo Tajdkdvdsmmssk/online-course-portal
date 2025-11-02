@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2 class="h4 mb-3">Add Lesson to "{{ course.title }}"</h2>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label">Title</label>
+    <input name="title" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Synopsis</label>
+    <textarea name="synopsis" class="form-control" rows="3"></textarea>
+  </div>
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Duration (minutes)</label>
+      <input type="number" name="duration_minutes" class="form-control" min="0" value="0">
+    </div>
+    <div class="col-md-4 mb-3">
+      <label class="form-label">Difficulty</label>
+      <select name="difficulty" class="form-select">
+        <option value="">Choose...</option>
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+      </select>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Learning Objectives</label>
+    <textarea name="learning_objectives" rows="3" class="form-control"></textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Prerequisites</label>
+    <input name="prerequisites" class="form-control">
+  </div>
+  <button class="btn btn-primary">Add Lesson</button>
+  <a class="btn btn-secondary" href="{{ url_for('course_detail', course_id=course.id) }}">Cancel</a>
+</form>
+{% endblock %}
